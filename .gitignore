@@ -1,0 +1,11 @@
+.env
+.env.*
+!*.example
+odoo/addons/
+patient-embrace/node_modules/
+patient-embrace/dist/
+*.log
+.DS_Store
+
+apps/patient-embrace/
+*.zip

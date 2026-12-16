@@ -1,0 +1,25 @@
+services:
+  odoo-postgres:
+    image: postgres:16
+    container_name: scaling-demo-odoo-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: postgres
+      POSTGRES_USER: odoo
+      POSTGRES_PASSWORD: ${ODOO_DB_PASSWORD:?Set ODOO_DB_PASSWORD in .env}
+    networks: [kind]
+    volumes:
+      - odoo-postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U odoo -d postgres"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  odoo-postgres-data:
+
+
+networks:
+  kind:
+    external: true

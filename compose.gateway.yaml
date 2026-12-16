@@ -1,0 +1,15 @@
+services:
+  public-nginx:
+    image: nginx:stable-alpine
+    container_name: scaling-demo-public-nginx
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8081:80"
+    networks: [kind]
+    volumes:
+      - ./nginx/gateway.conf:/etc/nginx/conf.d/default.conf:ro
+
+
+networks:
+  kind:
+    external: true
