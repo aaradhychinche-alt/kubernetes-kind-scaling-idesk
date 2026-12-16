@@ -1,0 +1,19 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: patient-embrace
+  namespace: patient-embrace
+spec:
+  ingressClassName: traefik
+  rules:
+    - host: patient.localhost
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: patient-embrace-frontend
+                port:
+                  number: 80
+
