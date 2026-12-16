@@ -1,0 +1,9 @@
+**
+!apps/
+!apps/patient-embrace/
+!apps/patient-embrace/**
+apps/patient-embrace/.git
+apps/patient-embrace/node_modules
+apps/patient-embrace/.env*
+!patient-embrace/
+!patient-embrace/nginx.conf
